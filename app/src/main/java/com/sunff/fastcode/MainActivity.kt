@@ -146,8 +146,7 @@ class MainActivity : ComponentActivity() {
                         // 所以顶栏只能整体叠在所有内容之上，没法真的被上层页面挡住。
                         // 这里用两个几何量还原 1.7 的遮挡关系：
                         //   shift —— 与本层页面同样的位移；
-                        //   clip  —— 上一层页面的左边界，超出部分裁掉（等价「被上层盖住」）；
-                        //   dim   —— 非栈顶层的顶栏同样被黑幕压暗。
+                        //   clip  —— 上一层页面的左边界，超出部分裁掉（等价「被上层盖住」）。
                         val routes = nav.layers
                         val topIdx = routes.lastIndex
                         val shiftOf: (Int) -> Float = { index ->
@@ -158,10 +157,6 @@ class MainActivity : ComponentActivity() {
                                 else -> -NAV_PARALLAX
                             }
                         }
-                        val dimOf: () -> Float = {
-                            val p = nav.progress.value
-                            if (p < 0.999f) NAV_BG_DIM * p else 0f
-                        }
                         // 主层（页签层）顶栏
                         NexioFloatingTopBar(
                             backdrop = backdrop,
@@ -170,9 +165,8 @@ class MainActivity : ComponentActivity() {
                             onBack = null,
                             shift = { shiftOf(-1) },
                             clip = { if (routes.isEmpty()) 1f else shiftOf(0) },
-                            dim = { if (routes.isEmpty()) 0f else dimOf() },
                         )
-                        // 叠加栈各层顶栏：栈顶那份不裁不压，其余按上面那层的左边界裁切
+                        // 叠加栈各层顶栏：栈顶那份不裁，其余按上面那层的左边界裁切
                         for (index in routes.indices) {
                             val route = routes[index]
                             key(route) {
@@ -188,7 +182,6 @@ class MainActivity : ComponentActivity() {
                                     scrollBehavior = if (route == 2) settingsScroll else sortingScroll,
                                     shift = { shiftOf(index) },
                                     clip = { if (index == topIdx) 1f else shiftOf(index + 1) },
-                                    dim = { if (index == topIdx) 0f else dimOf() },
                                 )
                             }
                         }
@@ -315,8 +308,7 @@ class MainActivity : ComponentActivity() {
  *   采样子树之外（否则 RenderNode 成环 → 直接 SIGSEGV），而页面内容正是被采样的那棵树。
  *   于是顶栏只能整体叠在所有内容之上，没法真的被上层页面挡住。用两个几何量还原遮挡关系：
  *   - [shift]：与本层页面完全相同的位移（屏宽比例）；
- *   - [clip]：上一层页面的左边界，超出部分裁掉 —— 等价于「被上层盖住」；
- *   - [dim]：非栈顶层的顶栏同样被黑幕压暗，与 NavPageLayer 那条曲线同源。
+ *   - [clip]：上一层页面的左边界，超出部分裁掉 —— 等价于「被上层盖住」。
  */
 @Composable
 private fun NexioFloatingTopBar(
@@ -326,7 +318,6 @@ private fun NexioFloatingTopBar(
     onBack: (() -> Unit)?,
     shift: () -> Float,
     clip: () -> Float,
-    dim: () -> Float,
 ) {
     Box(
         Modifier
@@ -339,8 +330,6 @@ private fun NexioFloatingTopBar(
                 if (right <= 0f) return@drawWithContent
                 clipRect(right = right) {
                     this@drawWithContent.drawContent()
-                    val d = dim()
-                    if (d > 0f) drawRect(Color.Black.copy(alpha = d), size = size)
                 }
             },
     ) {
