@@ -1,0 +1,19 @@
+# 仓库内统一按 LF 存储，检出时按平台转换
+* text=auto
+
+# Windows 批处理必须保留 CRLF
+*.bat text eol=crlf
+
+# shell 脚本与 Gradle 脚本保持 LF
+*.sh  text eol=lf
+gradlew text eol=lf
+*.kts text eol=lf
+
+# 二进制资源不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.jar binary
+*.apk binary
+*.aab binary

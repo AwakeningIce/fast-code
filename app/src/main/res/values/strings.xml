@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">取件快码</string>
+    <string name="home_title">取件快码</string>
+    <string name="home_subtitle">三个身份码 · 六个查件入口</string>
+    <string name="section_code">身份码</string>
+    <string name="section_query">查询快递</string>
+    <string name="btn_settings">设置</string>
+    <string name="tab_home">首页</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- Nexio 风格 Hero 卡 -->
+    <string name="hero_eyebrow">今天要取件？</string>
+    <string name="hero_title">一键出示身份码</string>
+    <string name="hero_action">打开淘宝身份码</string>
+    <string name="entries_count">%1$d 个入口</string>
+
+    <!-- Nexio 玻璃材质档位 -->
+    <string name="material_title">玻璃材质</string>
+    <string name="material_desc">切换全局玻璃质感，低配设备可选实色</string>
+    <string name="material_soft">柔光</string>
+    <string name="material_frosted">磨砂</string>
+    <string name="material_none">实色</string>
+
+    <string name="settings_title">设置</string>
+    <string name="settings_subtitle">只有必要的几项</string>
+    <string name="dark_mode">深色模式</string>
+    <string name="dark_mode_desc">跟随你的选择，不跟随系统</string>
+    <string name="order_section">入口排序</string>
+    <string name="order_hint">用右侧按钮上下调整，顺序立即同步到首页</string>
+    <string name="about_title">关于</string>
+    <string name="about_desc">界面参照 Nexio / HyperOS 液态玻璃规范重做</string>
+    <string name="action_back">返回</string>
+    <string name="no_app">暂时无法打开%1$s</string>
+
+    <string name="entry_taobao_code">淘宝身份码</string>
+    <string name="entry_pdd_code">拼多多身份码</string>
+    <string name="entry_jd_code">京东身份码</string>
+    <string name="entry_taobao_pending">淘宝待取</string>
+    <string name="entry_pdd_pending">拼多多待取</string>
+    <string name="entry_jd_pending">京东待取</string>
+    <string name="entry_douyin_pending">抖音待取</string>
+    <string name="entry_kuaishou_pending">快手待取</string>
+    <string name="entry_dewu_pending">得物待取</string>
+    <string name="entry_xianyu_pending">闲鱼待收货</string>
+    <string name="entry_cainiao">菜鸟驿站</string>
+
+    <string name="sub_code">驿站扫码出示</string>
+    <string name="sub_jd_code">订单内查看</string>
+    <string name="sub_package">查看待取包裹</string>
+    <string name="sub_order">查看订单物流</string>
+
+    <string name="guide_jd_code">已打开京东订单，点开对应订单即可看到取件码</string>
+    <string name="guide_taobao_pending">已打开淘宝待取列表，下拉可刷新</string>
+    <string name="guide_pdd_pending">已打开多多驿站包裹列表</string>
+    <string name="guide_jd_pending">已打开京东订单列表，点开订单查看物流</string>
+    <string name="guide_douyin">已打开抖音订单列表，可看待收货与物流</string>
+    <string name="guide_kuaishou">已打开快手小店订单列表</string>
+    <string name="guide_dewu">已打开得物订单列表</string>
+    <string name="guide_xianyu">已打开闲鱼，「我的 · 我买到的」看待收货</string>
+    <string name="guide_cainiao">已打开菜鸟驿站</string>
+    <string name="pref_section">偏好</string>
+    <string name="account_label">作者</string>
+    <string name="account_name">水是蘇醒的冰</string>
+    <string name="version_label">版本</string>
+    <string name="device_label">系统</string>
+    <string name="version_value">1.4</string>
+    <string name="declaration_title">声明</string>
+    <string name="decl_usage">一、用途。本应用为个人自用的取件快捷入口工具，只提供各电商平台取件码页面与订单页面的跳转入口，不提供商品交易、支付、物流查询等任何平台服务。</string>
+    <string name="decl_affiliation">二、关联关系。本应用由个人独立开发，与淘宝、拼多多、京东、抖音、快手、得物、微信等平台及其运营方不存在任何隶属、合作、代理或授权关系。</string>
+    <string name="decl_trademark">三、商标与标识。应用中出现的各平台名称与标识，均为其各自权利人的注册商标或商业标识，仅用于识别跳转目标，相关权利归各自权利人所有。</string>
+    <string name="decl_privacy">四、数据与权限。本应用不联网、不申请任何权限、不收集不上传任何个人信息；界面偏好仅保存在本机。</string>
+    <string name="decl_jump">五、跳转方式。所有跳转均通过系统标准 Deep Link 交由对应平台客户端打开，本应用不读取、不缓存、不修改平台内的任何内容。</string>
+    <string name="decl_liability">六、责任限定。平台界面或跳转规则调整可能导致入口失效，本应用不对此作出保证；因使用本应用产生的任何后果由使用者自行承担。</string>
+</resources>

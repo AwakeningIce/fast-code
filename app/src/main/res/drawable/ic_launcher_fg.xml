@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 取件快码 启动图标前景：Nexio 风格渐变卡片 + 白色简约字形（图一风格） -->
+<vector android:width="108.0dip" android:height="108.0dip"
+    android:viewportWidth="108.0"
+    android:viewportHeight="108.0"
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:aapt="http://schemas.android.com/aapt">
+    <!-- 渐变卡片：圆角矩形，橙(左上) → 粉(中) → 紫(右下) 对角渐变 -->
+    <path
+        android:pathData="M35,15 L73,15 A20,20 0 0 1 93,35 L93,73 A20,20 0 0 1 73,93 L35,93 A20,20 0 0 1 15,73 L15,35 A20,20 0 0 1 35,15 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="15.0"
+                android:startY="15.0"
+                android:endX="93.0"
+                android:endY="93.0"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FFFFA23C" />
+                <item android:offset="0.5" android:color="#FFFF5E8A" />
+                <item android:offset="1.0" android:color="#FF7C66F0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- 白色字形：上长下短两条圆头横线（图一风格） -->
+    <path
+        android:pathData="M33,43 L71,43"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M33,61 L55,61"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round" />
+</vector>
