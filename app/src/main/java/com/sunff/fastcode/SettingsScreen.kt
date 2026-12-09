@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
@@ -30,7 +29,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
-import com.haooz.chedule.data.appearance.WallpaperStore
 import com.haooz.chedule.ui.components.text.material.Text
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Scaffold
@@ -61,11 +59,10 @@ fun SettingsScreen(
             .getOrNull() ?: ""
     }
 
-    // 有共享壁纸时页面透明叠上（照抄 Nexio useSharedWallpaper → containerColor = Transparent）
+    // 设置页始终用不透明底色，不显示壁纸（壁纸只属于首页 / 个性化那些内容页）。
     Scaffold(
         topBar = {},
-        containerColor = if (WallpaperStore.cached != null) Color.Transparent
-        else MiuixTheme.colorScheme.surface,
+        containerColor = MiuixTheme.colorScheme.surface,
     ) { paddingValues ->
         val listState = rememberLazyListState()
         val scrollBehaviorModifier = remember(settingsScrollBehavior) {

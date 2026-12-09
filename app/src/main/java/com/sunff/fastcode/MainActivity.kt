@@ -276,6 +276,9 @@ class MainActivity : ComponentActivity() {
                                         else -> EntrySortingScreen(
                                             settingsScrollBehavior = sortingScroll,
                                             bottomInset = 24.dp,
+                                            // 排序页是同一 Activity 内的叠加层，保存后 pop 回主页不会走
+                                            // onResume，所以这里主动刷新主页的入口顺序状态。
+                                            onOrderChanged = { refreshOrder() },
                                         )
                                     }
                                 }

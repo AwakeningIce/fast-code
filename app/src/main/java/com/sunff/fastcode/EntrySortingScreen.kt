@@ -56,6 +56,7 @@ import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 fun EntrySortingScreen(
     settingsScrollBehavior: SharedScrollBehavior? = null,
     bottomInset: Dp = 60.dp,
+    onOrderChanged: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val hapticFeedback = LocalHapticFeedback.current
@@ -118,6 +119,7 @@ fun EntrySortingScreen(
                                         next.add(index - 1, entry)
                                         codes = next
                                         EntryOrder.saveCodes(context, next)
+                                        onOrderChanged()
                                     }
                                 },
                                 onMoveDown = {
@@ -128,6 +130,7 @@ fun EntrySortingScreen(
                                         next.add(index + 1, entry)
                                         codes = next
                                         EntryOrder.saveCodes(context, next)
+                                        onOrderChanged()
                                     }
                                 },
                             )
@@ -159,6 +162,7 @@ fun EntrySortingScreen(
                                         next.add(index - 1, entry)
                                         queries = next
                                         EntryOrder.saveQueries(context, next)
+                                        onOrderChanged()
                                     }
                                 },
                                 onMoveDown = {
@@ -169,6 +173,7 @@ fun EntrySortingScreen(
                                         next.add(index + 1, entry)
                                         queries = next
                                         EntryOrder.saveQueries(context, next)
+                                        onOrderChanged()
                                     }
                                 },
                             )
