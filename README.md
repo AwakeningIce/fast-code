@@ -5,7 +5,7 @@
 - **纯本地运行**：不联网、不申请任何权限、不收集或上传任何数据。
 - **跳转方式**：通过系统标准 Deep Link 交给对应平台客户端打开，本应用不读取平台内内容。
 - **当前版本**：`release-1.09`（versionCode 10900）
-- **包名**：`com.mimo.fastcode`　**最低系统**：Android 8.0（API 26）
+- **包名**：`com.sunff.fastcode`　**最低系统**：Android 8.0（API 26）
 
 > 使用前请阅读 [免责声明](DISCLAIMER.md)。本应用与淘宝、拼多多、京东、抖音、快手、得物、闲鱼、菜鸟驿站等平台，以及文中提到的 Nexio，均不存在隶属、合作或授权关系。
 
@@ -67,7 +67,7 @@ export ANDROID_HOME=/path/to/android/sdk
 # 产物：app/build/outputs/apk/debug/app-debug.apk
 ```
 
-**签名**：release 目前使用 AGP 的 debug 签名，为的是开箱即出包；正式分发请自行生成 keystore，替换 `app/build.gradle.kts` 中的 `signingConfig` 一行。
+**签名**：release 使用正式密钥签名。密钥文件 `signing/fastcode-release.jks` 与密码文件 `signing/signing.properties` 已被 `.gitignore` 排除，不在仓库中。https://github.com/AwakeningIce/fast-code 上下载的 APK 由该密钥签署；自行构建时请在项目根目录的 `signing/` 下放置同名文件即可（需向作者索取）。签名证书 SHA-256：`24:EB:2F:96:F7:79:90:32:A5:4E:C1:FA:F8:71:0D:7C:33:9C:F1:CE:CA:76:EF:E4:B3:B9:7C:B5:EC:4F:1D:A1`。
 
 **构建参数**：`gradle.properties` 里的 `android.builtInKotlin=false`、`android.newDsl=false`、`-Xmx4g` 是必需的，删掉会导致插件冲突或 R8 阶段 OOM。
 
@@ -83,7 +83,7 @@ softglass/    柔光玻璃渲染引擎（源码内置，Apache-2.0）
 miuix/        组件库 fork（源码内置，Apache-2.0）
 ```
 
-应用代码主要位于 `app/src/main/java/com/mimo/fastcode/`（业务入口）与 `app/src/main/java/com/haooz/chedule/`（界面组件层，保留原包名以便与参考实现逐条对照）。
+应用代码主要位于 `app/src/main/java/com/sunff/fastcode/`（业务入口）与 `app/src/main/java/com/haooz/chedule/`（界面组件层，保留原包名以便与参考实现逐条对照）。
 
 ---
 

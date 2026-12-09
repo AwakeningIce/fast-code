@@ -1,4 +1,4 @@
-package com.mimo.fastcode
+package com.sunff.fastcode
 
 // 主界面 —— Nexio chrome 接线：CourseScheduleTheme（照搬 Theme.kt）→ NexioGlassRoot（采样源）
 // → NexioSettingsTopBar（ProgressiveBlurTopBar + CollapsibleTopAppBar）→ 页面内容

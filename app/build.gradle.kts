@@ -1,9 +1,18 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.compose")
 }
+
+// ── 正式签名 ────────────────────────────────────────────────────────────
+// keystore 与密码文件都在 signing/ 下，已被 .gitignore 排除，不会进仓库。
+// 换机器构建时，把 signing/fastcode-release.jks 与 signing/signing.properties
+// 拷到同样位置即可（密码见 D:/fcwork/fastcode-signing-credentials.txt）。
+val signingProperties = Properties()
+rootProject.file("signing/signing.properties").inputStream().use { stream -> signingProperties.load(stream) }
 
 // ── 版本号规则（单一来源）────────────────────────────────────────────────
 // versionName = "release-<major>.<minor>"，minor 两位起步：release-1.09 / 1.10 / 1.11 …
@@ -17,11 +26,20 @@ val appVersionCode = appVersionName
     .let { (it[0].toInt() * 10_000) + (it[1].toInt() * 100) }
 
 android {
-    namespace = "com.mimo.fastcode"
+    namespace = "com.sunff.fastcode"
     compileSdk = 37
 
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file("signing/fastcode-release.jks")
+            storePassword = signingProperties.getProperty("storePassword")
+            keyAlias = signingProperties.getProperty("keyAlias")
+            keyPassword = signingProperties.getProperty("keyPassword")
+        }
+    }
+
     defaultConfig {
-        applicationId = "com.mimo.fastcode"
+        applicationId = "com.sunff.fastcode"
         minSdk = 26
         targetSdk = 37
         versionCode = appVersionCode
@@ -39,7 +57,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 

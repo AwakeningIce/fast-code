@@ -1,4 +1,4 @@
-package com.mimo.fastcode
+package com.sunff.fastcode
 
 // 入口排序子页（设置页 → 入口排序 进入本页）。
 // 排序行几何（16/13/14/14、17sp Medium）对齐 SettingsEntryRow，与设置页同骨架。

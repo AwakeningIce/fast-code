@@ -1,4 +1,4 @@
-package com.mimo.fastcode
+package com.sunff.fastcode
 
 // 页面 chrome 接线 —— 照搬 Nexio 的 SettingsTopBar / ScheduleBottomBar 组合方式：
 // rememberLayerBackdrop 采样源 → ProgressiveBlurTopBar{CollapsibleTopAppBar} + ScheduleBottomBar。

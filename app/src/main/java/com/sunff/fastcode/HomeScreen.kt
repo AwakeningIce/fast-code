@@ -1,4 +1,4 @@
-package com.mimo.fastcode
+package com.sunff.fastcode
 
 // 首页 —— 骨架逐行照搬自 Nexio SettingsScreen.kt（Scaffold + LazyColumn + Card(insideMargin=0) 分组），
 // 内容为取件快码的 10 个跳转入口。行组件用照搬的 SettingsEntryRow / SettingsEntryIcon。

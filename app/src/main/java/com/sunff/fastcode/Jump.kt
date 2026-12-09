@@ -1,4 +1,4 @@
-package com.mimo.fastcode
+package com.sunff.fastcode
 
 import android.content.Context
 import android.content.Intent

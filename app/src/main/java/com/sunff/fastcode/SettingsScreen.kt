@@ -1,4 +1,4 @@
-package com.mimo.fastcode
+package com.sunff.fastcode
 
 // 设置页 —— 骨架照搬自 Nexio PreferenceSettingsScreen.kt：
 // LazyColumn(同 SettingsScreen 配置) + SmallTitle 分组 + Card(insideMargin=0)。

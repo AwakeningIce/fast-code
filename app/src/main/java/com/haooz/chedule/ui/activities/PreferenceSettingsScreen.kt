@@ -50,7 +50,7 @@ import com.haooz.chedule.ui.theme.LocalSystemDarkTheme
 import com.haooz.chedule.ui.theme.isMonetColorAvailable
 import com.haooz.chedule.ui.utils.AppMaterialSettings
 import com.haooz.chedule.ui.utils.FeatureLog
-import com.mimo.fastcode.R
+import com.sunff.fastcode.R
 
 
 import com.haooz.chedule.viewmodel.settingsViewModel

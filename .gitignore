@@ -24,3 +24,8 @@ _*
 # 系统杂项
 .DS_Store
 Thumbs.db
+
+# 正式签名密钥与密码（绝不能入库）
+signing/
+*.jks
+*.keystore
