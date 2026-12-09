@@ -35,7 +35,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.haooz.chedule.data.appearance.WallpaperStore
 import com.haooz.chedule.ui.components.text.material.Text
 import com.haooz.chedule.ui.screens.ResourceEntryIcon
 import com.haooz.chedule.ui.screens.SettingsAccents
@@ -64,11 +63,10 @@ fun EntrySortingScreen(
     var codes by remember { mutableStateOf(EntryOrder.codes(context)) }
     var queries by remember { mutableStateOf(EntryOrder.queries(context)) }
 
-    // 有共享壁纸时页面透明叠上（照抄 Nexio useSharedWallpaper → containerColor = Transparent）
+    // 入口排序页始终用不透明底色，不显示壁纸（与设置页一致）。
     Scaffold(
         topBar = {},
-        containerColor = if (WallpaperStore.cached != null) Color.Transparent
-        else MiuixTheme.colorScheme.surface,
+        containerColor = MiuixTheme.colorScheme.surface,
     ) { paddingValues ->
         val listState = rememberLazyListState()
         val scrollBehaviorModifier = remember(settingsScrollBehavior) {

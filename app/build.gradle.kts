@@ -19,7 +19,7 @@ rootProject.file("signing/signing.properties").inputStream().use { stream -> sig
 // versionCode 由 versionName 自动推导，保证单调递增：
 //     major * 10000 + minor * 100      → 1.09 = 10900，1.10 = 11000，2.00 = 20000
 // 发版只改下面这一行，versionCode 不用再手改（避免两个数字对不上）。
-val appVersionName = "release-1.11"
+val appVersionName = "release-1.12"
 val appVersionCode = appVersionName
     .substringAfter("release-")
     .split(".")
