@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- 高级中性蓝灰圆角底 -->
+    <path
+        android:fillColor="#8E9AAF"
+        android:pathData="M0,0H96V96H0Z" />
+    <!-- 居中饱满白色实心圆 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,22A26,26 0 1,0 48,74A26,26 0 1,0 48,22Z" />
+    <!-- 信息点与竖杠 -->
+    <path
+        android:fillColor="#8E9AAF"
+        android:pathData="M48,32.5A4,4 0 1,0 48,40.5A4,4 0 1,0 48,32.5Z" />
+    <path
+        android:strokeColor="#8E9AAF"
+        android:strokeWidth="6.6"
+        android:strokeLineCap="round"
+        android:pathData="M48,47.5V63.5" />
+</vector>

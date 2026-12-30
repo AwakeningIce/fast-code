@@ -4,7 +4,7 @@ package com.haooz.chedule.i18n
 // fastcode 页签映射：今日→首页、课程表→设置（见 UI_REDESIGN.md v3 的底栏映射表）。
 
 object ChromeStr {
-    val schedule = L("设置", "Settings")
+    val schedule = L("我的", "Me")
     val shiftSchedule = L("首页", "Home")
     // Nexio ChromeStr.appPreferences 原值：应用个性化（底栏第二页签）
     val appPreferences = L("应用个性化", "Personalization")

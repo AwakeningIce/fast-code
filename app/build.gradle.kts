@@ -19,7 +19,7 @@ rootProject.file("signing/signing.properties").inputStream().use { stream -> sig
 // versionCode 由 versionName 自动推导，保证单调递增：
 //     major * 10000 + minor * 100      → 1.09 = 10900，1.10 = 11000，2.00 = 20000
 // 发版只改下面这一行，versionCode 不用再手改（避免两个数字对不上）。
-val appVersionName = "release-1.12"
+val appVersionName = "release-1.23"
 val appVersionCode = appVersionName
     .substringAfter("release-")
     .split(".")
@@ -27,7 +27,11 @@ val appVersionCode = appVersionName
 
 android {
     namespace = "com.sunff.fastcode"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     signingConfigs {
         create("release") {
@@ -103,7 +107,10 @@ dependencies {
     implementation(compose.material3)
     implementation(compose.ui)
     implementation("androidx.activity:activity-compose:1.13.0")
-    // Nexio 架构统一：miuix fork 源码（含 CollapsibleTopAppBar / softglass 连续圆角 / 渐进模糊）
+    // 上游组件库（复合构建只读引用）：设置页与全部新组件严格按 NexioUI + SoftGlass 构建
+    implementation("com.github.HaoZai000.NexioUI:nexioui")
+    implementation("com.github.HaoZai000.SoftGlass:softglass")
+    // 存量页面兼容层：miuix fork 源码
     implementation(project(":miuix"))
     // 图标子库用官方 artifact（fork 源码不含图标定义；排除同包的 miuix-ui）
     implementation("top.yukonga.miuix.kmp:miuix-icons:0.9.4") {

@@ -2,12 +2,17 @@
 
 本仓库内置了以下第三方开源项目的源码。其著作权归各自作者所有，并按各自许可证使用与再分发。许可证全文见 [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt)。
 
-## 1. softglass
+## 1. SoftGlass
 
-- **上游**：HaoZai000/softglass
+- **上游**：HaoZai000/softglass（`third_party/SoftGlass-main`）
 - **许可**：Apache License 2.0
-- **用途**：柔光玻璃渲染引擎，源码内置于 `softglass/`
-- **改动**：在本仓库内按应用需要做过参数和功能调整（如新增 `dispersion` 色散字段、材质档位扩展）。各源文件头部保留了来源说明。
+- **用途**：柔光玻璃渲染引擎与 G2 连续圆角，通过 Gradle 复合构建只读引用，源码零改动。
+
+## 1b. NexioUI
+
+- **上游**：HaoZai000/NexioUI（`third_party/NexioUI-main`）
+- **许可**：Apache License 2.0
+- **用途**：`My/设置` 页面与全部设置组件（SearchBar、Card、ArrowPreference、SwitchPreference、OptionDropdownMenu、CollapsibleTopAppBar 等），通过 Gradle 复合构建只读引用，源码零改动。
 
 ## 2. miuix
 

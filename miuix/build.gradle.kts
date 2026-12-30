@@ -20,8 +20,8 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.ui)
             implementation(compose.material3)
-            // 连续圆角形状（Nexio 把圆角统一到 softglass，不用 miuix-squircle）
-            api(project(":softglass"))
+            // 连续圆角形状（上游 SoftGlass 只读复合构建）
+            api("com.github.HaoZai000.SoftGlass:softglass")
             // Monet 取色
             api("com.materialkolor:material-color-utilities:4.1.1")
             // AGSL/SkSL 运行时的编译期注解

@@ -18,8 +18,19 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FastCodeT07"
+rootProject.name = "FastDE"
 include(":app")
-// Nexio 架构统一：柔光玻璃引擎 + miuix fork（源码照搬，见 UI_REDESIGN.md v3）
-include(":softglass")
+// 旧版 miuix fork 仅供存量页面编译；新增/重构组件严格使用 third_party 上游只读复合构建
 include(":miuix")
+
+// 上游组件库只读引用（零改动，见 NEXIOUI_SOFTGLASS_UI_GUIDE.md 红线 1）
+includeBuild("third_party/SoftGlass-main") {
+    dependencySubstitution {
+        substitute(module("com.github.HaoZai000.SoftGlass:softglass")).using(project(":"))
+    }
+}
+includeBuild("third_party/NexioUI-main") {
+    dependencySubstitution {
+        substitute(module("com.github.HaoZai000.NexioUI:nexioui")).using(project(":nexioui"))
+    }
+}

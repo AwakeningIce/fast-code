@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- 珊瑚红圆角底 -->
+    <path
+        android:fillColor="#E5645A"
+        android:pathData="M0,0H96V96H0Z" />
+    <!-- 饱满白色实心盾牌 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,18C58,22 68,24.5 76,26.5V47.5C76,63.5 65,74.5 48,80.5C31,74.5 20,63.5 20,47.5V26.5C28,24.5 38,22 48,18Z" />
+    <!-- 锁孔（圆点 + 实心锁舌） -->
+    <path
+        android:fillColor="#E5645A"
+        android:pathData="M48,38A6,6 0 1,0 48,50A6,6 0 1,0 48,38Z" />
+    <path
+        android:fillColor="#E5645A"
+        android:pathData="M44.5,49H51.5L53.5,62H42.5Z" />
+</vector>

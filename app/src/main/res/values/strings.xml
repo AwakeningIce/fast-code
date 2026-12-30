@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">取件快码</string>
-    <string name="home_title">取件快码</string>
+    <string name="app_name">FastDE</string>
+    <string name="home_title">FastDE</string>
     <string name="home_subtitle">三个身份码 · 六个查件入口</string>
     <string name="section_code">身份码</string>
     <string name="section_query">查询快递</string>

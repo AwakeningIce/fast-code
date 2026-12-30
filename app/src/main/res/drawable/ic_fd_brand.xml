@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 关于页品牌图标：与启动图标同源，纯白底 + 橙→粉→紫渐变双横线，下横线略粗 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- 纯白底 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M0,0H96V96H0Z" />
+
+    <!-- 上长横线 -->
+    <path
+        android:pathData="M18,26 L78,26"
+        android:strokeWidth="9.0"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="18"
+                android:startY="24"
+                android:endX="78"
+                android:endY="76"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FFFFA23C" />
+                <item android:offset="0.5" android:color="#FFFF5E8A" />
+                <item android:offset="1.0" android:color="#FF7C66F0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 下短横线：起点按线宽补偿（18+1.1），与上线左端圆头视觉齐平 -->
+    <path
+        android:pathData="M19.1,66 L52,66"
+        android:strokeWidth="11.2"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="18"
+                android:startY="24"
+                android:endX="78"
+                android:endY="76"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FFFFA23C" />
+                <item android:offset="0.5" android:color="#FFFF5E8A" />
+                <item android:offset="1.0" android:color="#FF7C66F0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

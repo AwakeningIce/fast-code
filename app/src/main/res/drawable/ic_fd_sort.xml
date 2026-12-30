@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- 暖橙圆角底 -->
+    <path
+        android:fillColor="#FF8A3C"
+        android:pathData="M0,0H96V96H0Z" />
+    <!-- 三条递减实心圆角排序条 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M22,27H58A5,5 0 0,1 58,37H22A5,5 0 0,1 22,27Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M22,43H66A5,5 0 0,1 66,53H22A5,5 0 0,1 22,43Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.72"
+        android:pathData="M22,59H50A5,5 0 0,1 50,69H22A5,5 0 0,1 22,59Z" />
+    <!-- 右侧上下实心三角（可拖拽排序语义） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M77,33L83,24L89,33Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M77,63L83,72L89,63Z" />
+</vector>
